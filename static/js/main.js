@@ -1,0 +1,1 @@
+(()=>{const root=document.documentElement;const saved=localStorage.getItem('qr-theme');if(saved)root.dataset.theme=saved;const button=document.getElementById('themeToggle');if(button)button.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('qr-theme',root.dataset.theme)});})();

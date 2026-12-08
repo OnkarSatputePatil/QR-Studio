@@ -1,0 +1,9 @@
+from django.conf import settings
+from django.db import migrations, models
+import django.db.models.deletion
+import qr_codes.models
+
+class Migration(migrations.Migration):
+    initial = True
+    dependencies = [migrations.swappable_dependency(settings.AUTH_USER_MODEL)]
+    operations = [migrations.CreateModel(name="QRCode", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("title", models.CharField(max_length=120)), ("qr_type", models.CharField(choices=[("url", "Url"), ("text", "Text"), ("email", "Email"), ("phone", "Phone"), ("sms", "Sms"), ("wifi", "Wifi"), ("vcard", "Vcard"), ("location", "Location"), ("event", "Event")], default="url", max_length=16)), ("content", models.TextField()), ("qr_mode", models.CharField(choices=[("static", "Static"), ("dynamic", "Dynamic")], default="static", max_length=10)), ("short_code", models.CharField(blank=True, default=None, max_length=12, null=True, unique=True)), ("destination", models.URLField(blank=True)), ("customization_settings", models.JSONField(blank=True, default=dict)), ("is_favorite", models.BooleanField(default=False)), ("is_active", models.BooleanField(default=True)), ("expires_at", models.DateTimeField(blank=True, null=True)), ("password_hash", models.CharField(blank=True, max_length=128)), ("image", models.ImageField(blank=True, upload_to="qr_codes/")), ("created_at", models.DateTimeField(auto_now_add=True)), ("updated_at", models.DateTimeField(auto_now=True)), ("user", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="qr_codes", to=settings.AUTH_USER_MODEL))]), migrations.AddIndex(model_name="qrcode", index=models.Index(fields=["user", "created_at"], name="qr_user_created_idx")), migrations.AddIndex(model_name="qrcode", index=models.Index(fields=["qr_mode", "is_active"], name="qr_mode_active_idx"))]

@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment secrets
+.env
+.env.*
+
+# Keep example environment template
+!.env.example
+
+# Database
+db.sqlite3
+*.sqlite3
+
+# Generated media
+media/
+
+# Static build files
+staticfiles/
+
+# Test and tool caches
+.pytest_cache/
+.coverage
+.mypy_cache/
+.ruff_cache/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
